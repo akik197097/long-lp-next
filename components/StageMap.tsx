@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Reveal from "./Reveal";
 
 const stages = [
   {
@@ -68,7 +69,8 @@ export default function StageMap() {
       {/* Stages */}
       <div className="space-y-6 mb-12">
         {stages.map((stage, i) => (
-          <div key={stage.number} className="border border-gold/20">
+          <Reveal key={stage.number} delay={i * 0.15}>
+          <div className="border border-gold/20">
             {/* Header — clickable */}
             <button
               onClick={() => toggle(i)}
@@ -123,6 +125,7 @@ export default function StageMap() {
               </div>
             )}
           </div>
+          </Reveal>
         ))}
       </div>
 

@@ -29,3 +29,22 @@ body {
   .label-en { font-family: var(--font-cormorant); font-style: italic; color: #C9A84C; letter-spacing: 0.2em; font-size: 0.75rem; }
   .num-deco { font-family: var(--font-cormorant); font-style: italic; font-size: 7rem; line-height: 1; color: #C9A84C; opacity: 0.08; font-weight: 300; user-select: none; }
 }
+
+@keyframes revealFadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes revealBrightenIn {
+  from { filter: brightness(0.3); }
+  to   { filter: brightness(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-fade-up {
+    animation: revealFadeUp 0.9s ease-out both;
+  }
+  .reveal-brighten-in {
+    animation: revealBrightenIn 1.2s ease-out both;
+  }
+}
