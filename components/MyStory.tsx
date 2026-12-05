@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Reveal from "@/components/Reveal";
 
 const events = [
   {
@@ -31,20 +32,25 @@ const events = [
 export default function MyStory() {
   return (
     <section className="section-py container-lp">
-      <div className="flex items-center gap-4 mb-16">
-        <span className="label-en">05 — My Story</span>
-        <div className="h-px flex-1 bg-gold/20" />
-      </div>
+      <Reveal>
+        <div className="flex items-center gap-4 mb-16">
+          <span className="label-en">05 — My Story</span>
+          <div className="h-px flex-1 bg-gold/20" />
+        </div>
+      </Reveal>
 
-      <h2 className="font-noto text-3xl md:text-4xl font-light text-offwhite tracking-widest leading-tight mb-4">
-        私もかつて、答えを探し続けていた。
-      </h2>
-      <p className="font-cormorant italic text-muted text-xl tracking-wide mb-6">
-        "The journey that brought me here."
-      </p>
-      <p className="font-noto text-muted/60 text-sm tracking-wider mb-8">— コーチ AKITO</p>
+      <Reveal delay={0.1}>
+        <h2 className="font-noto text-3xl md:text-4xl font-light text-offwhite tracking-widest leading-tight mb-4">
+          私もかつて、答えを探し続けていた。
+        </h2>
+        <p className="font-cormorant italic text-muted text-xl tracking-wide mb-6">
+          "The journey that brought me here."
+        </p>
+        <p className="font-noto text-muted/60 text-sm tracking-wider mb-8">— コーチ AKITO</p>
+      </Reveal>
 
       {/* Profile photo */}
+      <Reveal delay={0.2}>
       <div className="mb-16 flex flex-col items-center">
         <div className="border border-gold/20 rounded-full overflow-hidden" style={{ width: "120px", height: "120px" }}>
           <Image
@@ -57,8 +63,10 @@ export default function MyStory() {
         </div>
         <p className="font-noto text-offwhite/60 text-xs tracking-widest mt-3">AKITO</p>
       </div>
+      </Reveal>
 
       {/* story1 image */}
+      <Reveal delay={0.3}>
       <div className="mb-16 flex flex-col items-center">
         <div className="border border-gold/20 mx-auto" style={{ maxWidth: "200px", width: "100%", overflow: "visible" }}>
           <Image
@@ -75,8 +83,10 @@ export default function MyStory() {
           <p className="font-noto text-offwhite text-sm tracking-widest">30代・離婚——すべてを疑い始めた夜</p>
         </div>
       </div>
+      </Reveal>
 
       {/* Timeline */}
+      <Reveal delay={0.2}>
       <div className="space-y-0">
         {events.map((ev, i) => (
           <div key={ev.year} className="flex gap-8 py-8 border-b border-gold/10 group">
@@ -97,8 +107,10 @@ export default function MyStory() {
           </div>
         ))}
       </div>
+      </Reveal>
 
       {/* story2 image */}
+      <Reveal delay={0.3}>
       <div className="mt-16 flex flex-col items-center">
         <div className="border border-gold/20 mx-auto" style={{ maxWidth: "200px", width: "100%", overflow: "visible" }}>
           <Image
@@ -118,7 +130,10 @@ export default function MyStory() {
         </div>
       </div>
 
+      </Reveal>
+
       {/* twoshot: 実績写真 */}
+      <Reveal delay={0.2}>
       <div className="relative w-full h-56 md:h-72 mt-6 overflow-hidden border border-gold/20">
         <Image src="/twoshot.png" alt="実績写真" fill className="object-cover object-center" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/70 to-transparent" />
@@ -135,12 +150,17 @@ export default function MyStory() {
         </div>
       </div>
 
+      </Reveal>
+
       {/* woman-grid caption */}
+      <Reveal delay={0.1}>
       <p className="font-noto mt-3 text-center italic" style={{ fontSize: "0.85rem", color: "#999999" }}>
         ※プライバシー保護のためモザイク処理をしていますが、実際にお付き合いした女性たちです。出会いからお付き合いまでの経緯は個別セッション時に詳しくお話しします。
       </p>
+      </Reveal>
 
       {/* Mission Statement */}
+      <Reveal delay={0.2}>
       <div className="mt-16 border border-gold/30 p-8 md:p-10">
         <p className="label-en mb-4">Mission</p>
         <p className="font-noto text-offwhite text-base md:text-lg leading-loose tracking-widest">
@@ -148,8 +168,7 @@ export default function MyStory() {
           あなた自身の「男としての在り方」を作り直すプロジェクトだ。
         </p>
       </div>
-
-
+      </Reveal>
     </section>
   );
 }

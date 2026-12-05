@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Reveal from "@/components/Reveal";
 
 const intro = [
   "多くの男性は「何をすれば魅力的になれるか」を探し続けています。外見を整える、会話を学ぶ、成功する、女性に慣れる。これらはすべて間違いではありません。しかし、現実には同じことをしても結果が大きく分かれます。なぜ一部の男性だけが選ばれ続け、追われ、関係を維持し、人生全体に充実を感じられるのでしょうか。",
@@ -55,19 +56,27 @@ export default function FiveElements() {
 
   return (
     <section className="section-py container-lp">
-      <div className="flex items-center gap-4 mb-16">
-        <span className="label-en">07 — Five Elements</span>
-        <div className="h-px flex-1 bg-gold/20" />
-      </div>
+      <Reveal>
+        <div className="flex items-center gap-4 mb-16">
+          <span className="label-en">07 — Five Elements</span>
+          <div className="h-px flex-1 bg-gold/20" />
+        </div>
+      </Reveal>
 
-      <h2 className="font-noto text-3xl md:text-4xl font-light text-offwhite tracking-widest leading-tight mb-4">
-        男の在り方のバランスの再定義
-      </h2>
-      <p className="font-cormorant italic text-muted text-xl tracking-wide mb-16">
-        "Redefining the structure of male value."
-      </p>
+      <Reveal delay={0.1}>
+        <h2 className="font-noto text-3xl md:text-4xl font-light text-offwhite tracking-widest leading-tight mb-4">
+          男の在り方のバランスの再定義
+        </h2>
+      </Reveal>
+
+      <Reveal delay={0.2}>
+        <p className="font-cormorant italic text-muted text-xl tracking-wide mb-16">
+          "Redefining the structure of male value."
+        </p>
+      </Reveal>
 
       {/* Intro paragraphs */}
+      <Reveal delay={0.3}>
       <div className="space-y-6 mb-16 border-l border-gold/20 pl-6">
         {intro.map((p, i) => (
           <p key={i} className="font-noto text-offwhite/60 text-sm leading-loose tracking-wider">
@@ -75,8 +84,10 @@ export default function FiveElements() {
           </p>
         ))}
       </div>
+      </Reveal>
 
       {/* Element list */}
+      <Reveal delay={0.2}>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 mb-16">
         {elements.map((el) => (
           <div key={el.key} className="text-center border border-gold/15 py-4 px-3">
@@ -85,8 +96,10 @@ export default function FiveElements() {
           </div>
         ))}
       </div>
+      </Reveal>
 
       {/* Pentagon diagram */}
+      <Reveal delay={0.3}>
       <div className="mb-16 border border-gold/20 bg-[#0a0a0a] py-8 px-4">
         <svg
           viewBox="0 0 340 270"
@@ -131,8 +144,10 @@ export default function FiveElements() {
           <text x="75" y="114" textAnchor="middle" dominantBaseline="middle" fill="#C9A84C" fontSize="8" fontFamily="sans-serif" letterSpacing="0.5">EVOLUTION</text>
         </svg>
       </div>
+      </Reveal>
 
       {/* Accordion */}
+      <Reveal delay={0.2}>
       <div className="space-y-0">
         {elements.map((el, i) => {
           const isOpen = open === i;
@@ -175,7 +190,7 @@ export default function FiveElements() {
           );
         })}
       </div>
-
+      </Reveal>
     </section>
   );
 }

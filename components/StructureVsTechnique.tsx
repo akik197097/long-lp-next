@@ -1,3 +1,5 @@
+import Reveal from "@/components/Reveal";
+
 const rows = [
   { label: "変えるもの",     left: "言葉・見た目・態度",           right: "自己の核・在り方・深み" },
   { label: "女性の受け取り", left: "「うまい人だな」と思われる",   right: "「この人、違う」と感じられる" },
@@ -11,19 +13,27 @@ export default function StructureVsTechnique() {
   return (
     <section className="section-py bg-[#0d0d0d]">
       <div className="container-lp">
-        <div className="flex items-center gap-4 mb-16">
-          <span className="label-en">06 — Structure vs Technique</span>
-          <div className="h-px flex-1 bg-gold/20" />
-        </div>
+        <Reveal>
+          <div className="flex items-center gap-4 mb-16">
+            <span className="label-en">06 — Structure vs Technique</span>
+            <div className="h-px flex-1 bg-gold/20" />
+          </div>
+        </Reveal>
 
-        <h2 className="font-noto text-2xl md:text-4xl font-light text-offwhite tracking-widest leading-tight mb-4">
-          一度きりで終わる男と、<br />自然に関係が続く男の違い。
-        </h2>
-        <p className="font-cormorant italic text-muted text-xl tracking-wide mb-16">
-          "Technique changes your moves. Structure changes your being."
-        </p>
+        <Reveal delay={0.1}>
+          <h2 className="font-noto text-2xl md:text-4xl font-light text-offwhite tracking-widest leading-tight mb-4">
+            一度きりで終わる男と、<br />自然に関係が続く男の違い。
+          </h2>
+        </Reveal>
+
+        <Reveal delay={0.2}>
+          <p className="font-cormorant italic text-muted text-xl tracking-wide mb-16">
+            "Technique changes your moves. Structure changes your being."
+          </p>
+        </Reveal>
 
         {/* Table */}
+        <Reveal delay={0.3}>
         <div className="border border-gold/15 overflow-hidden">
           <div className="grid grid-cols-[1fr_1fr_1fr] border-b border-gold/15 bg-[#0a0a0a]">
             <div className="px-5 py-4">
@@ -50,10 +60,13 @@ export default function StructureVsTechnique() {
             </div>
           ))}
         </div>
+        </Reveal>
 
-        <p className="font-cormorant italic text-muted/60 text-center text-lg tracking-wide mt-12">
-          "A man of depth doesn't need to chase. He attracts."
-        </p>
+        <Reveal delay={0.4}>
+          <p className="font-cormorant italic text-muted/60 text-center text-lg tracking-wide mt-12">
+            "A man of depth doesn't need to chase. He attracts."
+          </p>
+        </Reveal>
       </div>
     </section>
   );

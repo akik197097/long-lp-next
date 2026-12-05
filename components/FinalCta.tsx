@@ -1,13 +1,17 @@
+import Reveal from "@/components/Reveal";
+
 const LINE_URL = "https://utage-system.com/p/eX5DUD1rEaJW";
 
 export default function FinalCta() {
   return (
     <section className="section-py bg-[#0d0d0d]">
       <div className="container-lp">
-        <div className="flex items-center gap-4 mb-16">
-          <span className="label-en">13 — Final CTA</span>
-          <div className="h-px flex-1 bg-gold/20" />
-        </div>
+        <Reveal>
+          <div className="flex items-center gap-4 mb-16">
+            <span className="label-en">13 — Final CTA</span>
+            <div className="h-px flex-1 bg-gold/20" />
+          </div>
+        </Reveal>
 
         <div className="border border-gold/25 p-10 md:p-20 relative">
           {/* Corners */}
@@ -16,18 +20,25 @@ export default function FinalCta() {
           <div className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-gold -translate-x-px translate-y-px" />
           <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-gold translate-x-px translate-y-px" />
 
-          <p className="label-en text-center tracking-[0.3em] mb-8">Begin your reconstruction</p>
+          <Reveal>
+            <p className="label-en text-center tracking-[0.3em] mb-8">Begin your reconstruction</p>
+          </Reveal>
 
-          <h2 className="font-noto text-2xl md:text-5xl font-light text-offwhite tracking-widest leading-tight text-center mb-8">
-            テクニックを捨て、<br /><span className="text-gradient-gold">本物の自分</span>になる。
-          </h2>
+          <Reveal delay={0.1}>
+            <h2 className="font-noto text-2xl md:text-5xl font-light text-offwhite tracking-widest leading-tight text-center mb-8">
+              テクニックを捨て、<br /><span className="text-gradient-gold">本物の自分</span>になる。
+            </h2>
+          </Reveal>
 
-          <p className="font-noto text-muted/60 text-base leading-loose tracking-wider text-center max-w-lg mx-auto mb-12">
-            変わるのに、遅すぎることはない。<br />
-            40代だからこそ、今が最も深く変われるタイミングだ。
-          </p>
+          <Reveal delay={0.2}>
+            <p className="font-noto text-muted/60 text-base leading-loose tracking-wider text-center max-w-lg mx-auto mb-12">
+              変わるのに、遅すぎることはない。<br />
+              40代だからこそ、今が最も深く変われるタイミングだ。
+            </p>
+          </Reveal>
 
           {/* Cafe image — イメージ写真 */}
+          <Reveal delay={0.3}>
           <div className="mb-10 overflow-hidden border border-gold/20">
             <img
               src="/cafe.png"
@@ -35,7 +46,9 @@ export default function FinalCta() {
               style={{ width: "100%", height: "auto", display: "block", maxHeight: "400px", objectFit: "cover" }}
             />
           </div>
+          </Reveal>
 
+          <Reveal delay={0.4}>
           <div className="flex justify-center">
             <a
               href={LINE_URL}
@@ -54,8 +67,10 @@ export default function FinalCta() {
           <p className="font-noto text-muted/40 text-xs text-center tracking-widest mt-6">
             ※ 10日間限定・先着20名様 ／ 勧誘・セールス一切なし
           </p>
+          </Reveal>
 
           {/* 特典画像 2列グリッド */}
+          <Reveal delay={0.3}>
           <div className="mt-12">
             <p className="font-noto text-offwhite/50 text-xs tracking-widest text-center mb-6">— 特典一覧 —</p>
             <div className="grid grid-cols-2 gap-4 place-items-center max-w-xs mx-auto">
@@ -76,7 +91,9 @@ export default function FinalCta() {
               ))}
             </div>
           </div>
+          </Reveal>
 
+          <Reveal delay={0.4}>
           <div className="mt-10 flex justify-center">
             <a
               href="/guidebook.pdf"
@@ -89,6 +106,7 @@ export default function FinalCta() {
               無料ガイドブックをダウンロード（PDF）
             </a>
           </div>
+          </Reveal>
         </div>
       </div>
     </section>

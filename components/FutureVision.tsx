@@ -1,3 +1,5 @@
+import Reveal from "@/components/Reveal";
+
 const visions = [
   "20代の女性に「この人だけは何か違う」と思われる存在になる",
   "追いかけなくても、自然に「また会いたい」と連絡が来る",
@@ -9,20 +11,28 @@ const visions = [
 export default function FutureVision() {
   return (
     <section id="future-vision" className="section-py container-lp">
-      {/* Label */}
-      <div className="flex items-center gap-4 mb-16">
-        <span className="label-en">08 — Future Vision</span>
-        <div className="h-px flex-1 bg-gold/20" />
-      </div>
+      <Reveal>
+        {/* Label */}
+        <div className="flex items-center gap-4 mb-16">
+          <span className="label-en">08 — Future Vision</span>
+          <div className="h-px flex-1 bg-gold/20" />
+        </div>
+      </Reveal>
 
-      <h2 className="font-noto text-2xl md:text-4xl font-light text-offwhite tracking-widest leading-tight mb-4">
-        在り方が整ったとき、<br />あなたが手に入れる未来。
-      </h2>
-      <p className="font-cormorant italic text-muted text-xl tracking-wide mb-16">
-        &ldquo;The life that awaits you.&rdquo;
-      </p>
+      <Reveal delay={0.1}>
+        <h2 className="font-noto text-2xl md:text-4xl font-light text-offwhite tracking-widest leading-tight mb-4">
+          在り方が整ったとき、<br />あなたが手に入れる未来。
+        </h2>
+      </Reveal>
+
+      <Reveal delay={0.2}>
+        <p className="font-cormorant italic text-muted text-xl tracking-wide mb-16">
+          &ldquo;The life that awaits you.&rdquo;
+        </p>
+      </Reveal>
 
       {/* Vision list */}
+      <Reveal delay={0.3}>
       <div className="space-y-0 mb-16">
         {visions.map((text, i) => (
           <div
@@ -38,12 +48,15 @@ export default function FutureVision() {
           </div>
         ))}
       </div>
+      </Reveal>
 
-      {/* Closing statement */}
-      <p className="font-noto text-offwhite/60 text-sm leading-relaxed tracking-wider">
-        これはテクニックだけでは、<br />
-        絶対に手に入らない世界だ。
-      </p>
+      <Reveal delay={0.4}>
+        {/* Closing statement */}
+        <p className="font-noto text-offwhite/60 text-sm leading-relaxed tracking-wider">
+          これはテクニックだけでは、<br />
+          絶対に手に入らない世界だ。
+        </p>
+      </Reveal>
     </section>
   );
 }

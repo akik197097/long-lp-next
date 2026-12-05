@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Reveal from "@/components/Reveal";
 
 const beforeAfter = [
   { before: "女性の反応に一喜一憂して消耗する",             after: "自分の在り方に集中し、揺るがない安定感がある" },
@@ -11,12 +12,15 @@ export default function Philosophy() {
   return (
     <section className="section-py bg-[#0d0d0d]">
       <div className="container-lp">
-        <div className="flex items-center gap-4 mb-16">
-          <span className="label-en">09 — Philosophy</span>
-          <div className="h-px flex-1 bg-gold/20" />
-        </div>
+        <Reveal>
+          <div className="flex items-center gap-4 mb-16">
+            <span className="label-en">09 — Philosophy</span>
+            <div className="h-px flex-1 bg-gold/20" />
+          </div>
+        </Reveal>
 
         {/* Quote + image */}
+        <Reveal delay={0.1}>
         <div className="grid md:grid-cols-2 gap-12 items-center mb-20">
           <div className="order-2 md:order-1 flex justify-center">
             <div className="border border-gold/20 mx-auto" style={{ maxWidth: "200px", width: "100%", overflow: "visible" }}>
@@ -41,8 +45,10 @@ export default function Philosophy() {
             </p>
           </div>
         </div>
+        </Reveal>
 
         {/* matchapp + line-shot: 実績スクリーンショット */}
+        <Reveal delay={0.2}>
         <div className="grid md:grid-cols-2 gap-4 mb-16">
           <div className="relative h-56 overflow-hidden border border-gold/20">
             <Image src="/matchapp.png" alt="マッチングアプリ実績" fill className="object-cover object-top" />
@@ -61,8 +67,10 @@ export default function Philosophy() {
             </div>
           </div>
         </div>
+        </Reveal>
 
         {/* Visual BEFORE / AFTER cards */}
+        <Reveal delay={0.3}>
         <div className="space-y-4 mb-16">
           {/* BEFORE */}
           <div className="border border-gold/20 bg-[#0a0a0a] p-6">
@@ -124,8 +132,10 @@ export default function Philosophy() {
             <p className="font-noto text-center text-offwhite/70 text-xs tracking-wider mt-4">自分を中心に全てが循環する</p>
           </div>
         </div>
+        </Reveal>
 
         {/* Before / After */}
+        <Reveal delay={0.3}>
         <p className="label-en text-center tracking-widest mb-8">Before → After</p>
         <div className="border border-gold/15 overflow-hidden">
           <div className="grid grid-cols-2 border-b border-gold/15">
@@ -147,6 +157,7 @@ export default function Philosophy() {
             </div>
           ))}
         </div>
+        </Reveal>
       </div>
     </section>
   );
