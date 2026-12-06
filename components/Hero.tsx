@@ -1,35 +1,45 @@
 import Image from "next/image";
+import Reveal from "@/components/Reveal";
 
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex flex-col justify-end overflow-hidden">
       {/* Full-bleed background image */}
-      <Image
-        src="/bar.png"
-        alt="AKITO"
-        fill
-        className="object-cover object-center reveal-brighten-in"
-        priority
-      />
+      <Reveal variant="fade" className="absolute inset-0">
+        <Image
+          src="/bar.png"
+          alt="AKITO"
+          fill
+          className="object-cover object-center"
+          priority
+        />
+      </Reveal>
       {/* Gradient overlays */}
       <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/70 to-[#0a0a0a]/30" />
       <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/60 to-transparent" />
 
       {/* Top label */}
       <div className="absolute top-10 left-0 right-0 flex justify-center">
-        <p className="label-en tracking-[0.35em]">Male Value Reconstruction Project</p>
+        <Reveal variant="fade">
+          <p className="label-en tracking-[0.35em]">Male Value Reconstruction Project</p>
+        </Reveal>
       </div>
 
       {/* Content */}
       <div className="relative z-10 container-lp pb-20 md:pb-28">
         <div className="max-w-2xl">
-          <p className="font-noto text-xl md:text-3xl font-medium text-offwhite tracking-tight mb-4 whitespace-nowrap reveal-fade-up">
-            男の在り方再構築プロジェクト
-          </p>
-          <h1 className="font-noto text-4xl md:text-6xl font-light text-offwhite leading-tight tracking-widest mb-8">
-            <span className="block reveal-fade-up" style={{ animationDelay: "0.2s" }}>テクニックから、在り方へ。</span>
-            <span className="block text-gradient-gold font-medium reveal-fade-up" style={{ animationDelay: "0.4s" }}>追う男から、追われる男へ。</span>
-          </h1>
+          <Reveal variant="fade">
+            <p className="font-noto text-xl md:text-3xl font-medium text-offwhite tracking-tight mb-4 whitespace-nowrap">
+              男の在り方再構築プロジェクト
+            </p>
+          </Reveal>
+
+          <Reveal variant="fade" delay={0.2}>
+            <h1 className="font-noto text-4xl md:text-6xl font-light text-offwhite leading-tight tracking-widest mb-8">
+              <span className="block">テクニックから、在り方へ。</span>
+              <span className="block text-gradient-gold font-medium">追う男から、追われる男へ。</span>
+            </h1>
+          </Reveal>
 
           <div className="flex items-center gap-4 mb-8">
             <div className="h-px w-12 bg-gold/50" />
@@ -38,32 +48,36 @@ export default function Hero() {
             </p>
           </div>
 
-          <p className="font-noto text-offwhite/60 text-base leading-loose tracking-wider mb-12 max-w-lg">
-            マッチングアプリ攻略から女性の扱い方まで、実践的なスキルを全て習得した上で、さらに上を目指す。男の価値を根本から変えるトータルサポート。
-          </p>
+          <Reveal variant="fade" delay={0.3}>
+            <p className="font-noto text-offwhite/60 text-base leading-loose tracking-wider mb-12 max-w-lg">
+              マッチングアプリ攻略から女性の扱い方まで、実践的なスキルを全て習得した上で、さらに上を目指す。男の価値を根本から変えるトータルサポート。
+            </p>
+          </Reveal>
 
-          <div className="flex flex-col sm:flex-row items-start gap-4">
-            <a
-              href="#problem"
-              className="inline-flex items-center gap-4 group"
-            >
-              <span className="font-noto text-bg text-sm tracking-widest bg-gold px-10 py-4 group-hover:bg-gold/90 transition-colors duration-300">
-                その理由を知る
-              </span>
-              <span className="text-gold group-hover:translate-x-1 transition-transform duration-300 font-cormorant italic text-xl">→</span>
-            </a>
+          <Reveal variant="zoomIn" delay={0.5}>
+            <div className="flex flex-col sm:flex-row items-start gap-4">
+              <a
+                href="#problem"
+                className="inline-flex items-center gap-4 group"
+              >
+                <span className="font-noto text-bg text-sm tracking-widest bg-gold px-10 py-4 group-hover:bg-gold/90 transition-colors duration-300">
+                  その理由を知る
+                </span>
+                <span className="text-gold group-hover:translate-x-1 transition-transform duration-300 font-cormorant italic text-xl">→</span>
+              </a>
 
-            <a
-              href="/guidebook.pdf"
-              download
-              className="inline-flex items-center gap-3 border border-gold/60 text-gold font-noto text-sm tracking-widest px-8 py-4 hover:bg-gold/10 transition-colors duration-300 group"
-            >
-              <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 16.5v-12m0 12l-3.75-3.75M12 16.5l3.75-3.75M3 19.5h18" />
-              </svg>
-              まずガイドブックを読む
-            </a>
-          </div>
+              <a
+                href="/guidebook.pdf"
+                download
+                className="inline-flex items-center gap-3 border border-gold/60 text-gold font-noto text-sm tracking-widest px-8 py-4 hover:bg-gold/10 transition-colors duration-300 group"
+              >
+                <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 16.5v-12m0 12l-3.75-3.75M12 16.5l3.75-3.75M3 19.5h18" />
+                </svg>
+                まずガイドブックを読む
+              </a>
+            </div>
+          </Reveal>
         </div>
       </div>
 

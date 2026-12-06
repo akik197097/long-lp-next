@@ -1,3 +1,5 @@
+import Reveal from "@/components/Reveal";
+
 const benefits = [
   {
     num: "01",
@@ -42,24 +44,31 @@ const tokutens = [
 export default function Offer() {
   return (
     <section className="section-py container-lp">
-      <div className="flex items-center gap-4 mb-16">
-        <span className="label-en">12 — Offer</span>
-        <div className="h-px flex-1 bg-gold/20" />
-      </div>
+      <Reveal variant="fade">
+        <div className="flex items-center gap-4 mb-16">
+          <span className="label-en">12 — Offer</span>
+          <div className="h-px flex-1 bg-gold/20" />
+        </div>
+      </Reveal>
 
       {/* Banner */}
-      <div className="border border-gold/40 bg-gold/[0.06] text-center py-4 px-6 mb-16">
-        <p className="font-noto text-gold text-sm tracking-widest">
-          10日間限定・参加費 無料<span className="text-gold/50 ml-3 text-xs">（通常9,800円）</span>
-        </p>
-      </div>
+      <Reveal variant="fade" delay={0.1}>
+        <div className="border border-gold/40 bg-gold/[0.06] text-center py-4 px-6 mb-16">
+          <p className="font-noto text-gold text-sm tracking-widest">
+            10日間限定・参加費 無料<span className="text-gold/50 ml-3 text-xs">（通常9,800円）</span>
+          </p>
+        </div>
+      </Reveal>
 
       {/* Headline */}
-      <h2 className="font-noto text-3xl md:text-4xl font-light text-offwhite tracking-widest leading-tight mb-16">
-        「立っている位置」を変える決断。
-      </h2>
+      <Reveal variant="fade" delay={0.2}>
+        <h2 className="font-noto text-3xl md:text-4xl font-light text-offwhite tracking-widest leading-tight mb-16">
+          「立っている位置」を変える決断。
+        </h2>
+      </Reveal>
 
       {/* Benefits 01–04 */}
+      <Reveal variant="fade" delay={0.3}>
       <div className="space-y-0 mb-16">
         {benefits.map((b, i) => (
           <div
@@ -80,9 +89,12 @@ export default function Offer() {
           </div>
         ))}
       </div>
+      </Reveal>
+
       <div className="border-b border-gold/10" />
 
       {/* Tokuten 05–07 */}
+      <Reveal variant="fade" delay={0.3}>
       <div className="space-y-0 mb-12">
         {tokutens.map((t, i) => (
           <div
@@ -103,21 +115,24 @@ export default function Offer() {
           </div>
         ))}
       </div>
+      </Reveal>
 
       {/* Price */}
-      <div className="mt-12 border border-gold/20 bg-[#0d0d0d] p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div>
-          <p className="font-noto text-muted/60 text-xs tracking-widest mb-1">通常価格</p>
-          <p className="font-cormorant italic text-muted/40 text-2xl line-through tracking-wide">¥9,800</p>
+      <Reveal variant="fade" delay={0.4}>
+        <div className="mt-12 border border-gold/20 bg-[#0d0d0d] p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <p className="font-noto text-muted/60 text-xs tracking-widest mb-1">通常価格</p>
+            <p className="font-cormorant italic text-muted/40 text-2xl line-through tracking-wide">¥9,800</p>
+          </div>
+          <div className="text-center">
+            <p className="label-en mb-1">10日間限定・参加費無料</p>
+            <p className="font-noto text-gold text-5xl font-light tracking-widest">¥ 0</p>
+          </div>
+          <div className="text-right">
+            <p className="font-noto text-muted/50 text-xs tracking-wider">LINE登録するだけで<br />即時受け取れます</p>
+          </div>
         </div>
-        <div className="text-center">
-          <p className="label-en mb-1">10日間限定・参加費無料</p>
-          <p className="font-noto text-gold text-5xl font-light tracking-widest">¥ 0</p>
-        </div>
-        <div className="text-right">
-          <p className="font-noto text-muted/50 text-xs tracking-wider">LINE登録するだけで<br />即時受け取れます</p>
-        </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

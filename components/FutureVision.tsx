@@ -11,7 +11,7 @@ const visions = [
 export default function FutureVision() {
   return (
     <section id="future-vision" className="section-py container-lp">
-      <Reveal>
+      <Reveal variant="fade">
         {/* Label */}
         <div className="flex items-center gap-4 mb-16">
           <span className="label-en">08 — Future Vision</span>
@@ -19,20 +19,20 @@ export default function FutureVision() {
         </div>
       </Reveal>
 
-      <Reveal delay={0.1}>
+      <Reveal variant="fade" delay={0.1}>
         <h2 className="font-noto text-2xl md:text-4xl font-light text-offwhite tracking-widest leading-tight mb-4">
           在り方が整ったとき、<br />あなたが手に入れる未来。
         </h2>
       </Reveal>
 
-      <Reveal delay={0.2}>
+      <Reveal variant="fade" delay={0.2}>
         <p className="font-cormorant italic text-muted text-xl tracking-wide mb-16">
           &ldquo;The life that awaits you.&rdquo;
         </p>
       </Reveal>
 
       {/* Vision list */}
-      <Reveal delay={0.3}>
+      <Reveal variant="fade" delay={0.3}>
       <div className="space-y-0 mb-16">
         {visions.map((text, i) => (
           <div
@@ -50,7 +50,7 @@ export default function FutureVision() {
       </div>
       </Reveal>
 
-      <Reveal delay={0.4}>
+      <Reveal variant="fade" delay={0.4}>
         {/* Closing statement */}
         <p className="font-noto text-offwhite/60 text-sm leading-relaxed tracking-wider">
           これはテクニックだけでは、<br />

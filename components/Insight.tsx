@@ -4,27 +4,27 @@ export default function Insight() {
   return (
     <section className="section-py bg-[#0d0d0d]">
       <div className="container-lp">
-        <Reveal>
+        <Reveal variant="fade">
           <div className="flex items-center gap-4 mb-16">
             <span className="label-en">04 — Insight</span>
             <div className="h-px flex-1 bg-gold/20" />
           </div>
         </Reveal>
 
-        <Reveal delay={0.1}>
+        <Reveal variant="fade" delay={0.1}>
           <h2 className="font-noto text-3xl md:text-4xl font-light text-offwhite tracking-widest leading-tight mb-4">
             努力の方向が、<br /><span className="text-gradient-gold">90度ズレていた。</span>
           </h2>
         </Reveal>
 
-        <Reveal delay={0.2}>
+        <Reveal variant="fade" delay={0.2}>
           <p className="font-cormorant italic text-muted text-xl tracking-wide mb-16">
             "The effort was real. The direction was wrong."
           </p>
         </Reveal>
 
         {/* Visual: two columns showing wrong vs right direction */}
-        <Reveal delay={0.3}>
+        <Reveal variant="fade" delay={0.3}>
         <div className="grid md:grid-cols-2 gap-px bg-gold/10 mb-16">
           <div className="bg-[#0d0d0d] p-8 md:p-10">
             <div className="flex items-center gap-3 mb-6">
@@ -66,7 +66,7 @@ export default function Insight() {
         </Reveal>
 
         {/* Hub diagram: 自分を中心に全てが循環する */}
-        <Reveal delay={0.4}>
+        <Reveal variant="fade" delay={0.4}>
         <div className="mt-16 mb-16 border border-gold/20 bg-[#0a0a0a] py-8 px-4">
           <svg
             viewBox="0 0 320 215"
@@ -101,7 +101,7 @@ export default function Insight() {
         </Reveal>
 
         {/* Key insight */}
-        <Reveal delay={0.3}>
+        <Reveal variant="fade" delay={0.3}>
         <div className="border-l-2 border-gold px-8 py-6">
           <p className="font-noto text-offwhite text-base md:text-lg leading-loose tracking-wider">
             40代以上の男性が持つ本当の武器は「深み」だ。
@@ -111,7 +111,7 @@ export default function Insight() {
         </Reveal>
 
         {/* Stats */}
-        <Reveal delay={0.4}>
+        <Reveal variant="fade" delay={0.4}>
         <div className="grid grid-cols-2 gap-px bg-gold/10 mt-16">
           {[
             { num: "90%", text: "の男性が「テクニック」方向に努力している" },

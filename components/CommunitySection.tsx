@@ -13,27 +13,27 @@ const activities = [
 export default function CommunitySection() {
   return (
     <section className="section-py container-lp">
-      <Reveal>
+      <Reveal variant="fade">
         <div className="flex items-center gap-4 mb-16">
           <span className="label-en">Community</span>
           <div className="h-px flex-1 bg-gold/20" />
         </div>
       </Reveal>
 
-      <Reveal delay={0.1}>
+      <Reveal variant="fade" delay={0.1}>
         <h2 className="font-noto text-2xl md:text-4xl font-light text-gold tracking-widest leading-tight mb-6">
           この講座で起きること
         </h2>
       </Reveal>
 
-      <Reveal delay={0.2}>
+      <Reveal variant="fade" delay={0.2}>
         <p className="font-noto text-offwhite/65 text-base leading-loose tracking-wider mb-14">
           ノウハウを教えるだけの講座ではありません。<br />
           男として、人間として、一緒に成長していく場です。
         </p>
       </Reveal>
 
-      <Reveal delay={0.3}>
+      <Reveal variant="fade" delay={0.3}>
         <div className="space-y-0 mb-14">
           {activities.map((item, i) => (
             <div
@@ -49,7 +49,7 @@ export default function CommunitySection() {
         </div>
       </Reveal>
 
-      <Reveal delay={0.4}>
+      <Reveal variant="fade" delay={0.4}>
         <p className="font-noto text-offwhite/60 text-sm leading-loose tracking-wider mb-8">
           こうした場が、自然に生まれていきます。<br />
           楽しく切磋琢磨しながら、男として、人間として成長していく。

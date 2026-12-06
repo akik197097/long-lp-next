@@ -54,22 +54,29 @@ export default function StageMap() {
   return (
     <section id="stage-map" className="section-py container-lp">
       {/* Label */}
-      <div className="flex items-center gap-4 mb-16">
-        <span className="label-en">03 — Stage Map</span>
-        <div className="h-px flex-1 bg-gold/20" />
-      </div>
+      <Reveal variant="fade">
+        <div className="flex items-center gap-4 mb-16">
+          <span className="label-en">03 — Stage Map</span>
+          <div className="h-px flex-1 bg-gold/20" />
+        </div>
+      </Reveal>
 
-      <h2 className="font-noto text-xl md:text-4xl font-light text-offwhite tracking-tight leading-tight mb-4">
-        テクニックから在り方へ。<br />あなたは今、どの段階にいますか？
-      </h2>
-      <p className="font-cormorant italic text-muted text-xl tracking-wide mb-16">
-        &ldquo;Where are you right now?&rdquo;
-      </p>
+      <Reveal variant="fade" delay={0.1}>
+        <h2 className="font-noto text-xl md:text-4xl font-light text-offwhite tracking-tight leading-tight mb-4">
+          テクニックから在り方へ。<br />あなたは今、どの段階にいますか？
+        </h2>
+      </Reveal>
+
+      <Reveal variant="fade" delay={0.2}>
+        <p className="font-cormorant italic text-muted text-xl tracking-wide mb-16">
+          &ldquo;Where are you right now?&rdquo;
+        </p>
+      </Reveal>
 
       {/* Stages */}
       <div className="space-y-6 mb-12">
         {stages.map((stage, i) => (
-          <Reveal key={stage.number} delay={i * 0.15}>
+          <Reveal key={stage.number} variant="fade" delay={i * 0.15}>
           <div className="border border-gold/20">
             {/* Header — clickable */}
             <button
@@ -130,13 +137,15 @@ export default function StageMap() {
       </div>
 
       {/* Gold-bordered message block */}
-      <div className="border border-gold/40 p-6 md:p-8">
-        <p className="font-noto text-offwhite/80 text-xs md:text-sm leading-relaxed tracking-normal">
-          どのステージにいても、このプロジェクトは対応しています。<br />
-          基礎のテクニックから、選ばれ続ける在り方まで。<br />
-          あなたの現在地から始められます。
-        </p>
-      </div>
+      <Reveal variant="fade" delay={0.3}>
+        <div className="border border-gold/40 p-6 md:p-8">
+          <p className="font-noto text-offwhite/80 text-xs md:text-sm leading-relaxed tracking-normal">
+            どのステージにいても、このプロジェクトは対応しています。<br />
+            基礎のテクニックから、選ばれ続ける在り方まで。<br />
+            あなたの現在地から始められます。
+          </p>
+        </div>
+      </Reveal>
     </section>
   );
 }

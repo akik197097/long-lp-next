@@ -3,26 +3,26 @@ import Reveal from "@/components/Reveal";
 export default function Problem() {
   return (
     <section id="problem" className="section-py container-lp">
-      <Reveal>
+      <Reveal variant="fade">
         <div className="flex items-center gap-4 mb-16">
           <span className="label-en">02 — Problem</span>
           <div className="h-px flex-1 bg-gold/20" />
         </div>
       </Reveal>
 
-      <Reveal delay={0.1}>
+      <Reveal variant="fade" delay={0.1}>
         <h2 className="font-noto text-2xl md:text-4xl font-light text-offwhite tracking-tight leading-tight mb-4">
           なぜテクニックだけでは<br />限界があるのか
         </h2>
       </Reveal>
 
-      <Reveal delay={0.2}>
+      <Reveal variant="fade" delay={0.2}>
         <p className="font-cormorant italic text-muted text-xl tracking-wide mb-16">
           "Technique is necessary. But it&apos;s never enough."
         </p>
       </Reveal>
 
-      <Reveal delay={0.3}>
+      <Reveal variant="fade" delay={0.3}>
         <div className="mb-16">
           <p className="font-noto text-offwhite/70 text-base leading-loose tracking-wider">
             会話術を覚えた。マッチングアプリも試した。それでも女性との関係が続かない。

@@ -12,17 +12,17 @@ export default function Philosophy() {
   return (
     <section className="section-py bg-[#0d0d0d]">
       <div className="container-lp">
-        <Reveal>
+        <Reveal variant="fade">
           <div className="flex items-center gap-4 mb-16">
             <span className="label-en">09 — Philosophy</span>
             <div className="h-px flex-1 bg-gold/20" />
           </div>
         </Reveal>
 
-        {/* Quote + image */}
-        <Reveal delay={0.1}>
+        {/* Quote + image — split Reveals */}
         <div className="grid md:grid-cols-2 gap-12 items-center mb-20">
-          <div className="order-2 md:order-1 flex justify-center">
+          {/* philosophy.jpeg — slideLeft (image 5) */}
+          <Reveal variant="slideLeft" delay={0.1} className="order-2 md:order-1 flex justify-center">
             <div className="border border-gold/20 mx-auto" style={{ maxWidth: "200px", width: "100%", overflow: "visible" }}>
               <Image
                 src="/philosophy.jpeg"
@@ -33,22 +33,23 @@ export default function Philosophy() {
                 style={{ objectFit: "contain", objectPosition: "top center", width: "100%", maxWidth: "200px", height: "auto" }}
               />
             </div>
-          </div>
-          <div className="order-1 md:order-2">
-            <div className="font-cormorant text-gold/15 text-8xl leading-none mb-2">"</div>
-            <blockquote className="font-cormorant italic text-gold text-2xl md:text-3xl tracking-wide leading-relaxed mb-8">
-              Attraction is not the goal.<br />It is the natural result<br />of becoming.
-            </blockquote>
-            <p className="font-noto text-offwhite/60 text-base leading-loose tracking-wider">
-              モテは目標ではなく、<span className="text-offwhite">なるべき自分になった結果</span>として訪れる。
-              テクニックを追い続けた男性が最終的に辿り着くのは、「自分が何者か」という問いだ。
-            </p>
-          </div>
+          </Reveal>
+          <Reveal variant="fade" delay={0.2} className="order-1 md:order-2">
+            <div>
+              <div className="font-cormorant text-gold/15 text-8xl leading-none mb-2">"</div>
+              <blockquote className="font-cormorant italic text-gold text-2xl md:text-3xl tracking-wide leading-relaxed mb-8">
+                Attraction is not the goal.<br />It is the natural result<br />of becoming.
+              </blockquote>
+              <p className="font-noto text-offwhite/60 text-base leading-loose tracking-wider">
+                モテは目標ではなく、<span className="text-offwhite">なるべき自分になった結果</span>として訪れる。
+                テクニックを追い続けた男性が最終的に辿り着くのは、「自分が何者か」という問いだ。
+              </p>
+            </div>
+          </Reveal>
         </div>
-        </Reveal>
 
-        {/* matchapp + line-shot: 実績スクリーンショット */}
-        <Reveal delay={0.2}>
+        {/* matchapp + line-shot grid — slideRight (image 6) */}
+        <Reveal variant="slideRight" delay={0.2}>
         <div className="grid md:grid-cols-2 gap-4 mb-16">
           <div className="relative h-56 overflow-hidden border border-gold/20">
             <Image src="/matchapp.png" alt="マッチングアプリ実績" fill className="object-cover object-top" />
@@ -70,7 +71,7 @@ export default function Philosophy() {
         </Reveal>
 
         {/* Visual BEFORE / AFTER cards */}
-        <Reveal delay={0.3}>
+        <Reveal variant="fade" delay={0.3}>
         <div className="space-y-4 mb-16">
           {/* BEFORE */}
           <div className="border border-gold/20 bg-[#0a0a0a] p-6">
@@ -135,7 +136,7 @@ export default function Philosophy() {
         </Reveal>
 
         {/* Before / After */}
-        <Reveal delay={0.3}>
+        <Reveal variant="fade" delay={0.3}>
         <p className="label-en text-center tracking-widest mb-8">Before → After</p>
         <div className="border border-gold/15 overflow-hidden">
           <div className="grid grid-cols-2 border-b border-gold/15">

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Reveal from "@/components/Reveal";
 
 const steps = [
   { num: "01", title: "現状ヒアリング",    en: "Diagnostic Conversation",  text: "現在の状況・過去の経験・どこに壁を感じているか——事前アンケートにもとづいて、あなたの5軸の現状を診断します。" },
@@ -9,12 +10,15 @@ export default function DiagnosticSession() {
   return (
     <section className="section-py bg-[#0d0d0d]">
       <div className="container-lp">
-        <div className="flex items-center gap-4 mb-16">
-          <span className="label-en">11 — Diagnostic Session</span>
-          <div className="h-px flex-1 bg-gold/20" />
-        </div>
+        <Reveal variant="fade">
+          <div className="flex items-center gap-4 mb-16">
+            <span className="label-en">11 — Diagnostic Session</span>
+            <div className="h-px flex-1 bg-gold/20" />
+          </div>
+        </Reveal>
 
-        {/* Portrait image */}
+        {/* Portrait image — slideLeft (image 7) */}
+        <Reveal variant="slideLeft" delay={0.1}>
         <div className="mb-16 flex flex-col items-center">
           <div style={{ overflow: "visible" }}>
             <Image
@@ -43,12 +47,16 @@ export default function DiagnosticSession() {
             </p>
           </div>
         </div>
+        </Reveal>
 
-        <p className="font-noto text-muted/60 text-center text-sm tracking-wider mb-16">
-          無料診断セッション——2つのステップで完結します。
-        </p>
+        <Reveal variant="fade" delay={0.2}>
+          <p className="font-noto text-muted/60 text-center text-sm tracking-wider mb-16">
+            無料診断セッション——2つのステップで完結します。
+          </p>
+        </Reveal>
 
         {/* Steps */}
+        <Reveal variant="fade" delay={0.3}>
         <div className="grid md:grid-cols-2 gap-px bg-gold/10">
           {steps.map((s) => (
             <div key={s.num} className="bg-[#0d0d0d] p-8 text-center">
@@ -60,8 +68,10 @@ export default function DiagnosticSession() {
             </div>
           ))}
         </div>
+        </Reveal>
 
         {/* valuesheet: 個別フィードバック下 */}
+        <Reveal variant="fade" delay={0.4}>
         <div className="mt-12 flex flex-col items-center">
           <img
             src="/valuesheet.PNG"
@@ -69,10 +79,13 @@ export default function DiagnosticSession() {
             style={{ width: "150px", height: "auto", display: "block" }}
           />
         </div>
+        </Reveal>
 
-        <p className="font-noto text-muted/40 text-xs text-center tracking-widest mt-10">
-          ※ 診断セッションは完全無料です。セールスや勧誘は一切行いません。
-        </p>
+        <Reveal variant="fade" delay={0.5}>
+          <p className="font-noto text-muted/40 text-xs text-center tracking-widest mt-10">
+            ※ 診断セッションは完全無料です。セールスや勧誘は一切行いません。
+          </p>
+        </Reveal>
       </div>
     </section>
   );

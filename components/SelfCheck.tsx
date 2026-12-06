@@ -29,20 +29,20 @@ export default function SelfCheck() {
 
   return (
     <section className="section-py container-lp">
-      <Reveal>
+      <Reveal variant="fade">
         <div className="flex items-center gap-4 mb-16">
           <span className="label-en">10 — Self Check</span>
           <div className="h-px flex-1 bg-gold/20" />
         </div>
       </Reveal>
 
-      <Reveal delay={0.1}>
+      <Reveal variant="fade" delay={0.1}>
         <h2 className="font-noto text-3xl md:text-4xl font-light text-offwhite tracking-widest leading-tight mb-4">
           あなたの5軸を、今すぐ診断する。
         </h2>
       </Reveal>
 
-      <Reveal delay={0.2}>
+      <Reveal variant="fade" delay={0.2}>
         <p className="font-cormorant italic text-muted text-xl tracking-wide mb-4">
           "Where are you now on each axis?"
         </p>
@@ -112,12 +112,14 @@ export default function SelfCheck() {
           <h3 className={`font-noto text-xl md:text-2xl text-center tracking-widest mb-6 ${result.color}`}>{result.level}</h3>
           <div className="h-px bg-gold/15 mb-6" />
           <p className="font-noto text-offwhite/60 text-sm leading-loose tracking-wider text-center max-w-lg mx-auto mb-10">{result.msg}</p>
-          <div className="text-center">
-            <a href={LINE_URL} target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-gold hover:bg-gold/90 text-bg font-noto text-sm tracking-widest px-10 py-4 transition-colors duration-300">
-              男の在り方再構築診断セッションに無料で申し込む →
-            </a>
-          </div>
+          <Reveal variant="zoomIn">
+            <div className="text-center">
+              <a href={LINE_URL} target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 bg-gold hover:bg-gold/90 text-bg font-noto text-sm tracking-widest px-10 py-4 transition-colors duration-300">
+                男の在り方再構築診断セッションに無料で申し込む →
+              </a>
+            </div>
+          </Reveal>
         </div>
       )}
       {!allDone && <p className="font-noto text-muted/30 text-xs text-center tracking-widest mt-6">5軸すべてに回答すると診断結果が表示されます</p>}

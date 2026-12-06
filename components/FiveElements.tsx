@@ -6,7 +6,7 @@ import Reveal from "@/components/Reveal";
 
 const intro = [
   "多くの男性は「何をすれば魅力的になれるか」を探し続けています。外見を整える、会話を学ぶ、成功する、女性に慣れる。これらはすべて間違いではありません。しかし、現実には同じことをしても結果が大きく分かれます。なぜ一部の男性だけが選ばれ続け、追われ、関係を維持し、人生全体に充実を感じられるのでしょうか。",
-  "その違いは「能力」や「努力量」ではありません。違いは在り方です。人は行動によって結果を作るのではなく、状態によって行動が生まれ、行動が結果を生むという順序で動いています。つまり、行動を変えても状態が変わらなければ、結果は元に戻ります。多くの男性が一時的にうまくいっても長続きしない理由はここにあります。",
+  "その違いは「能力」や「努力量」ではありません。違いは在り方です。人は行動によって結果を作るのではなく、状態によって行動が生まれ、行動が結果を生むという順序で動っています。つまり、行動を変えても状態が変わらなければ、結果は元に戻ります。多くの男性が一時的にうまくいっても長続きしない理由はここにあります。",
   "男の魅力とは「テクニック」ではなく、存在の総合状態です。女性が感じ取っているのは言葉でも見た目でもなく、その背後にある安定、余裕、方向性、深さ、そして生き方そのものです。これらは個別に鍛えるものではなく、相互に影響し合う在り方として存在しています。",
   "これらは能力の評価ではなく、エネルギーがどこに流れているかを示す座標です。重要なのは「どこを伸ばすか」ではなく、「どこから崩れているか」を理解することです。女性関係の問題の多くは恋愛技術ではなく、この在り方の歪みから生まれます。追ってしまう、執着する、不安になる、関係が浅い、続かない。これらはすべて在り方の反映です。在り方が整うと、行動は自然に変わり、結果は後からついてきます。",
   "この再定義は、何かを足すためではなく、不要なものを外し、本来の位置に戻るための視点です。",
@@ -56,27 +56,27 @@ export default function FiveElements() {
 
   return (
     <section className="section-py container-lp">
-      <Reveal>
+      <Reveal variant="fade">
         <div className="flex items-center gap-4 mb-16">
           <span className="label-en">07 — Five Elements</span>
           <div className="h-px flex-1 bg-gold/20" />
         </div>
       </Reveal>
 
-      <Reveal delay={0.1}>
+      <Reveal variant="fade" delay={0.1}>
         <h2 className="font-noto text-3xl md:text-4xl font-light text-offwhite tracking-widest leading-tight mb-4">
           男の在り方のバランスの再定義
         </h2>
       </Reveal>
 
-      <Reveal delay={0.2}>
+      <Reveal variant="fade" delay={0.2}>
         <p className="font-cormorant italic text-muted text-xl tracking-wide mb-16">
           "Redefining the structure of male value."
         </p>
       </Reveal>
 
       {/* Intro paragraphs */}
-      <Reveal delay={0.3}>
+      <Reveal variant="fade" delay={0.3}>
       <div className="space-y-6 mb-16 border-l border-gold/20 pl-6">
         {intro.map((p, i) => (
           <p key={i} className="font-noto text-offwhite/60 text-sm leading-loose tracking-wider">
@@ -87,7 +87,7 @@ export default function FiveElements() {
       </Reveal>
 
       {/* Element list */}
-      <Reveal delay={0.2}>
+      <Reveal variant="fade" delay={0.2}>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 mb-16">
         {elements.map((el) => (
           <div key={el.key} className="text-center border border-gold/15 py-4 px-3">
@@ -99,7 +99,7 @@ export default function FiveElements() {
       </Reveal>
 
       {/* Pentagon diagram */}
-      <Reveal delay={0.3}>
+      <Reveal variant="fade" delay={0.3}>
       <div className="mb-16 border border-gold/20 bg-[#0a0a0a] py-8 px-4">
         <svg
           viewBox="0 0 340 270"
@@ -147,7 +147,7 @@ export default function FiveElements() {
       </Reveal>
 
       {/* Accordion */}
-      <Reveal delay={0.2}>
+      <Reveal variant="fade" delay={0.2}>
       <div className="space-y-0">
         {elements.map((el, i) => {
           const isOpen = open === i;
