@@ -26,6 +26,7 @@ export default function SelfCheck() {
   const total = scores.reduce<number>((a, s) => a + (s ?? 0), 0);
   const allDone = answered === 5;
   const result = allDone ? getResult(total) : null;
+  const visibleCount = Math.min(answered + 1, 5);
 
   return (
     <section className="section-py container-lp">
@@ -52,48 +53,53 @@ export default function SelfCheck() {
       </Reveal>
 
       <div className="space-y-0">
-        {axes.map((ax, i) => (
-          <div key={ax.key} className={`py-8 border-b border-gold/10 ${scores[i] ? "border-gold/20" : ""}`}>
-            <div className="flex items-start gap-6 mb-5">
-              <span className="font-cormorant italic text-gold text-3xl opacity-40 shrink-0 w-10">{ax.num}</span>
-              <div>
-                <div className="flex items-baseline gap-3 mb-2">
-                  <span className="font-cormorant italic text-offwhite text-xl tracking-widest">{ax.key}</span>
-                  <span className="font-noto text-muted/50 text-xs tracking-widest">{ax.ja}</span>
+        {axes.map((ax, i) => {
+          if (i >= visibleCount) return null;
+          return (
+            <Reveal key={ax.key} variant="slideRight" delay={0}>
+            <div className={`py-8 border-b border-gold/10 ${scores[i] ? "border-gold/20" : ""}`}>
+              <div className="flex items-start gap-6 mb-5">
+                <span className="font-cormorant italic text-gold text-3xl opacity-40 shrink-0 w-10">{ax.num}</span>
+                <div>
+                  <div className="flex items-baseline gap-3 mb-2">
+                    <span className="font-cormorant italic text-offwhite text-xl tracking-widest">{ax.key}</span>
+                    <span className="font-noto text-muted/50 text-xs tracking-widest">{ax.ja}</span>
+                  </div>
+                  <p className="font-noto text-offwhite/70 text-sm leading-relaxed tracking-wider">{ax.q}</p>
                 </div>
-                <p className="font-noto text-offwhite/70 text-sm leading-relaxed tracking-wider">{ax.q}</p>
               </div>
-            </div>
 
-            {/* Rating */}
-            <div className="flex items-center gap-3 ml-16">
-              <span className="font-noto text-muted/40 text-xs w-8">低い</span>
-              <div className="flex gap-2 flex-1">
-                {[1,2,3,4,5].map(n => (
-                  <button
-                    key={n}
-                    onClick={() => { const s = [...scores]; s[i] = n; setScores(s); }}
-                    className={`flex-1 py-2.5 text-sm font-cormorant italic tracking-widest border transition-all duration-200 ${scores[i] === n ? "border-gold bg-gold/15 text-gold" : "border-gold/15 text-muted/50 hover:border-gold/40 hover:text-offwhite"}`}
-                  >{n}</button>
-                ))}
+              {/* Rating */}
+              <div className="flex items-center gap-3 ml-16">
+                <span className="font-noto text-muted/40 text-xs w-8">低い</span>
+                <div className="flex gap-2 flex-1">
+                  {[1,2,3,4,5].map(n => (
+                    <button
+                      key={n}
+                      onClick={() => { const s = [...scores]; s[i] = n; setScores(s); }}
+                      className={`flex-1 py-2.5 text-sm font-cormorant italic tracking-widest border transition-all duration-200 ${scores[i] === n ? "border-gold bg-gold/15 text-gold" : "border-gold/15 text-muted/50 hover:border-gold/40 hover:text-offwhite"}`}
+                    >{n}</button>
+                  ))}
+                </div>
+                <span className="font-noto text-muted/40 text-xs w-8 text-right">高い</span>
               </div>
-              <span className="font-noto text-muted/40 text-xs w-8 text-right">高い</span>
-            </div>
 
-            {scores[i] && (
-              <div className="grid grid-cols-2 gap-3 mt-4 ml-16">
-                <div className="p-3 border-l-2 border-muted/20 bg-[#0d0d0d]">
-                  <p className="label-en mb-1 opacity-50">低い状態</p>
-                  <p className="font-noto text-muted/50 text-xs leading-relaxed tracking-wider">{ax.low}</p>
+              {scores[i] && (
+                <div className="grid grid-cols-2 gap-3 mt-4 ml-16">
+                  <div className="p-3 border-l-2 border-muted/20 bg-[#0d0d0d]">
+                    <p className="label-en mb-1 opacity-50">低い状態</p>
+                    <p className="font-noto text-muted/50 text-xs leading-relaxed tracking-wider">{ax.low}</p>
+                  </div>
+                  <div className="p-3 border-l-2 border-gold/40 bg-[#0d0d0d]">
+                    <p className="label-en mb-1">高い状態</p>
+                    <p className="font-noto text-offwhite/70 text-xs leading-relaxed tracking-wider">{ax.high}</p>
+                  </div>
                 </div>
-                <div className="p-3 border-l-2 border-gold/40 bg-[#0d0d0d]">
-                  <p className="label-en mb-1">高い状態</p>
-                  <p className="font-noto text-offwhite/70 text-xs leading-relaxed tracking-wider">{ax.high}</p>
-                </div>
-              </div>
-            )}
-          </div>
-        ))}
+              )}
+            </div>
+            </Reveal>
+          );
+        })}
       </div>
 
       {/* Progress bar */}

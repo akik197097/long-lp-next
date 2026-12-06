@@ -86,10 +86,10 @@ export default function MyStory() {
       </Reveal>
 
       {/* Timeline */}
-      <Reveal variant="fade" delay={0.2}>
       <div className="space-y-0">
         {events.map((ev, i) => (
-          <div key={ev.year} className="flex gap-8 py-8 border-b border-gold/10 group">
+          <Reveal key={ev.year} variant="slideLeft" delay={i * 0.2}>
+          <div className="flex gap-8 py-8 border-b border-gold/10 group">
             {/* Left */}
             <div className="w-24 shrink-0 pt-1">
               <p className="font-cormorant italic text-gold text-xs tracking-widest mb-1">{ev.label}</p>
@@ -105,9 +105,9 @@ export default function MyStory() {
               {ev.text}
             </p>
           </div>
+          </Reveal>
         ))}
       </div>
-      </Reveal>
 
       {/* story2 image — slideLeft (image 3) */}
       <Reveal variant="slideLeft" delay={0.3}>

@@ -68,11 +68,10 @@ export default function Offer() {
       </Reveal>
 
       {/* Benefits 01–04 */}
-      <Reveal variant="fade" delay={0.3}>
       <div className="space-y-0 mb-16">
         {benefits.map((b, i) => (
+          <Reveal key={b.num} variant="slideLeft" delay={i * 0.15}>
           <div
-            key={b.num}
             className={`flex items-start gap-8 py-7 ${i < benefits.length - 1 ? "border-b border-gold/10" : ""} group`}
           >
             <span className="font-cormorant italic text-gold text-4xl opacity-30 shrink-0 w-12 leading-none group-hover:opacity-60 transition-opacity">
@@ -87,18 +86,17 @@ export default function Offer() {
               </p>
             </div>
           </div>
+          </Reveal>
         ))}
       </div>
-      </Reveal>
 
       <div className="border-b border-gold/10" />
 
       {/* Tokuten 05–07 */}
-      <Reveal variant="fade" delay={0.3}>
       <div className="space-y-0 mb-12">
         {tokutens.map((t, i) => (
+          <Reveal key={t.num} variant="slideLeft" delay={i * 0.15}>
           <div
-            key={t.num}
             className={`flex items-start gap-8 py-7 ${i < tokutens.length - 1 ? "border-b border-gold/10" : ""} group`}
           >
             <span className="font-cormorant italic text-gold text-4xl opacity-30 shrink-0 w-12 leading-none group-hover:opacity-60 transition-opacity">
@@ -113,9 +111,9 @@ export default function Offer() {
               </p>
             </div>
           </div>
+          </Reveal>
         ))}
       </div>
-      </Reveal>
 
       {/* Price */}
       <Reveal variant="fade" delay={0.4}>

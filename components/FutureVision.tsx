@@ -32,11 +32,10 @@ export default function FutureVision() {
       </Reveal>
 
       {/* Vision list */}
-      <Reveal variant="fade" delay={0.3}>
       <div className="space-y-0 mb-16">
         {visions.map((text, i) => (
+          <Reveal key={i} variant="slideLeft" delay={i * 0.15}>
           <div
-            key={i}
             className="flex items-start gap-6 py-6 border-b border-gold/10 group hover:border-gold/30 transition-colors"
           >
             <span className="font-cormorant italic text-gold/40 text-2xl shrink-0 group-hover:text-gold/60 transition-colors">
@@ -46,9 +45,9 @@ export default function FutureVision() {
               {text}
             </p>
           </div>
+          </Reveal>
         ))}
       </div>
-      </Reveal>
 
       <Reveal variant="fade" delay={0.4}>
         {/* Closing statement */}

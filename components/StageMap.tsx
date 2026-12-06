@@ -76,7 +76,7 @@ export default function StageMap() {
       {/* Stages */}
       <div className="space-y-6 mb-12">
         {stages.map((stage, i) => (
-          <Reveal key={stage.number} variant="fade" delay={i * 0.15}>
+          <Reveal key={stage.number} variant="slideLeft" delay={i * 0.2}>
           <div className="border border-gold/20">
             {/* Header — clickable */}
             <button

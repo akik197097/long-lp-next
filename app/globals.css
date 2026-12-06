@@ -30,6 +30,17 @@ body {
   .num-deco { font-family: var(--font-cormorant); font-style: italic; font-size: 7rem; line-height: 1; color: #C9A84C; opacity: 0.08; font-weight: 300; user-select: none; }
 }
 
+@keyframes carouselSlideIn {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-slide-in {
+    animation: carouselSlideIn 0.35s ease-out both;
+  }
+}
+
 @keyframes revealFadeUp {
   from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }

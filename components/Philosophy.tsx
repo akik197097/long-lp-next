@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 
@@ -9,6 +12,24 @@ const beforeAfter = [
 ];
 
 export default function Philosophy() {
+  const [current, setCurrent] = useState(0);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+
+  const total = beforeAfter.length;
+  const prev = () => setCurrent((c) => (c - 1 + total) % total);
+  const next = () => setCurrent((c) => (c + 1) % total);
+
+  const handleTouchStart = (e: React.TouchEvent) => setTouchStartX(e.touches[0].clientX);
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX === null) return;
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (diff > 50) next();
+    else if (diff < -50) prev();
+    setTouchStartX(null);
+  };
+
+  const item = beforeAfter[current];
+
   return (
     <section className="section-py bg-[#0d0d0d]">
       <div className="container-lp">
@@ -81,15 +102,10 @@ export default function Philosophy() {
               xmlns="http://www.w3.org/2000/svg"
               className="w-full max-w-xs mx-auto block"
             >
-              {/* Dashed circle: 自分 */}
               <circle cx="80" cy="45" r="30" fill="#0a0a0a" stroke="#C9A84C" strokeWidth="1" strokeOpacity="0.5" strokeDasharray="5 3" />
               <text x="80" y="45" textAnchor="middle" dominantBaseline="middle" fill="#f5f0e8" fontSize="12" fontFamily="sans-serif" letterSpacing="2" fillOpacity="0.7">自分</text>
-
-              {/* Arrow */}
               <line x1="114" y1="45" x2="204" y2="45" stroke="#C9A84C" strokeWidth="1.2" strokeOpacity="0.5" />
               <polygon points="200,39 216,45 200,51" fill="#C9A84C" fillOpacity="0.5" />
-
-              {/* Solid circle: 女性 */}
               <circle cx="240" cy="45" r="30" fill="#0a0a0a" stroke="#f5f0e8" strokeWidth="1" strokeOpacity="0.4" />
               <text x="240" y="45" textAnchor="middle" dominantBaseline="middle" fill="#f5f0e8" fontSize="12" fontFamily="sans-serif" letterSpacing="2" fillOpacity="0.7">女性</text>
             </svg>
@@ -104,29 +120,18 @@ export default function Philosophy() {
               xmlns="http://www.w3.org/2000/svg"
               className="w-full max-w-xs mx-auto block"
             >
-              {/* Lines: center → nodes */}
               <line x1="160" y1="100" x2="160" y2="52" stroke="#C9A84C" strokeWidth="1" strokeOpacity="0.4" />
               <line x1="160" y1="100" x2="213" y2="100" stroke="#C9A84C" strokeWidth="1" strokeOpacity="0.4" />
               <line x1="160" y1="100" x2="160" y2="148" stroke="#C9A84C" strokeWidth="1" strokeOpacity="0.4" />
               <line x1="160" y1="100" x2="107" y2="100" stroke="#C9A84C" strokeWidth="1" strokeOpacity="0.4" />
-
-              {/* Center: 自分 */}
               <circle cx="160" cy="100" r="36" fill="#0a0a0a" stroke="#C9A84C" strokeWidth="1.5" />
               <text x="160" y="100" textAnchor="middle" dominantBaseline="middle" fill="#f5f0e8" fontSize="13" fontFamily="sans-serif" letterSpacing="2">自分</text>
-
-              {/* 友人 — top */}
               <circle cx="160" cy="30" r="20" fill="#0a0a0a" stroke="#C9A84C" strokeWidth="1" strokeOpacity="0.6" />
               <text x="160" y="30" textAnchor="middle" dominantBaseline="middle" fill="#C9A84C" fontSize="10" fontFamily="sans-serif" letterSpacing="1">友人</text>
-
-              {/* 家族 — right */}
               <circle cx="236" cy="100" r="20" fill="#0a0a0a" stroke="#C9A84C" strokeWidth="1" strokeOpacity="0.6" />
               <text x="236" y="100" textAnchor="middle" dominantBaseline="middle" fill="#C9A84C" fontSize="10" fontFamily="sans-serif" letterSpacing="1">家族</text>
-
-              {/* 異性 — bottom */}
               <circle cx="160" cy="170" r="20" fill="#0a0a0a" stroke="#C9A84C" strokeWidth="1" strokeOpacity="0.6" />
               <text x="160" y="170" textAnchor="middle" dominantBaseline="middle" fill="#C9A84C" fontSize="10" fontFamily="sans-serif" letterSpacing="1">異性</text>
-
-              {/* 仕事 — left */}
               <circle cx="84" cy="100" r="20" fill="#0a0a0a" stroke="#C9A84C" strokeWidth="1" strokeOpacity="0.6" />
               <text x="84" y="100" textAnchor="middle" dominantBaseline="middle" fill="#C9A84C" fontSize="10" fontFamily="sans-serif" letterSpacing="1">仕事</text>
             </svg>
@@ -135,30 +140,61 @@ export default function Philosophy() {
         </div>
         </Reveal>
 
-        {/* Before / After */}
-        <Reveal variant="fade" delay={0.3}>
-        <p className="label-en text-center tracking-widest mb-8">Before → After</p>
-        <div className="border border-gold/15 overflow-hidden">
-          <div className="grid grid-cols-2 border-b border-gold/15">
-            <div className="px-6 py-3 text-center">
-              <p className="font-cormorant italic text-muted/50 text-xs tracking-widest">Before</p>
+        {/* Before / After carousel */}
+        <Reveal variant="fade" delay={0.1}>
+          <p className="label-en text-center tracking-widest mb-8">Before → After</p>
+        </Reveal>
+
+        <div
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          {/* Card — key forces remount on change to trigger CSS animation */}
+          <div key={current} className="border border-gold/15 carousel-slide-in">
+            <div className="grid grid-cols-2 border-b border-gold/15">
+              <div className="px-6 py-3 text-center">
+                <p className="font-cormorant italic text-muted/50 text-xs tracking-widest">Before</p>
+              </div>
+              <div className="px-6 py-3 text-center border-l border-gold/15 bg-gold/[0.04]">
+                <p className="font-cormorant italic text-gold text-xs tracking-widest">After</p>
+              </div>
             </div>
-            <div className="px-6 py-3 text-center border-l border-gold/15 bg-gold/[0.04]">
-              <p className="font-cormorant italic text-gold text-xs tracking-widest">After</p>
-            </div>
-          </div>
-          {beforeAfter.map((item, i) => (
-            <div key={i} className={`grid grid-cols-2 ${i < beforeAfter.length - 1 ? "border-b border-gold/[0.08]" : ""}`}>
-              <div className="px-6 py-5 flex items-center">
+            <div className="grid grid-cols-2 min-h-[120px]">
+              <div className="px-6 py-8 flex items-center">
                 <p className="font-noto text-offwhite/30 text-sm leading-relaxed tracking-wider">{item.before}</p>
               </div>
-              <div className="px-6 py-5 border-l border-gold/15 flex items-center bg-gold/[0.02]">
+              <div className="px-6 py-8 border-l border-gold/15 flex items-center bg-gold/[0.02]">
                 <p className="font-noto text-offwhite text-sm leading-relaxed tracking-wider">{item.after}</p>
               </div>
             </div>
-          ))}
+          </div>
+
+          {/* Controls */}
+          <div className="flex items-center justify-between mt-6">
+            <button
+              onClick={prev}
+              className="font-cormorant italic text-gold/50 text-3xl px-4 py-2 hover:text-gold transition-colors leading-none"
+              aria-label="前へ"
+            >←</button>
+
+            <div className="flex gap-2">
+              {beforeAfter.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setCurrent(i)}
+                  className={`w-2 h-2 rounded-full transition-all duration-300 ${i === current ? "bg-gold" : "bg-gold/20"}`}
+                  aria-label={`${i + 1}枚目へ`}
+                />
+              ))}
+            </div>
+
+            <button
+              onClick={next}
+              className="font-cormorant italic text-gold/50 text-3xl px-4 py-2 hover:text-gold transition-colors leading-none"
+              aria-label="次へ"
+            >→</button>
+          </div>
         </div>
-        </Reveal>
       </div>
     </section>
   );
