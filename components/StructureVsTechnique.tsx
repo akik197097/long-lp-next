@@ -33,8 +33,7 @@ export default function StructureVsTechnique() {
         </Reveal>
 
         {/* Table */}
-        <Reveal variant="fade" delay={0.3}>
-        <div className="border border-gold/15 overflow-hidden">
+        <div className="border border-gold/15">
           <div className="grid grid-cols-[1fr_1fr_1fr] border-b border-gold/15 bg-[#0a0a0a]">
             <div className="px-5 py-4">
               <p className="label-en">観点</p>
@@ -47,7 +46,8 @@ export default function StructureVsTechnique() {
             </div>
           </div>
           {rows.map((row, i) => (
-            <div key={i} className={`grid grid-cols-[1fr_1fr_1fr] ${i < rows.length - 1 ? "border-b border-gold/[0.08]" : ""}`}>
+            <Reveal key={i} variant="slideLeft" delay={i * 0.15}>
+            <div className={`grid grid-cols-[1fr_1fr_1fr] ${i < rows.length - 1 ? "border-b border-gold/[0.08]" : ""}`}>
               <div className="px-5 py-5 flex items-center">
                 <p className="font-noto text-muted/50 text-xs tracking-widest">{row.label}</p>
               </div>
@@ -58,9 +58,9 @@ export default function StructureVsTechnique() {
                 <p className="font-noto text-offwhite text-sm leading-relaxed tracking-wider">{row.right}</p>
               </div>
             </div>
+            </Reveal>
           ))}
         </div>
-        </Reveal>
 
         <Reveal variant="fade" delay={0.4}>
           <p className="font-cormorant italic text-muted/60 text-center text-lg tracking-wide mt-12">

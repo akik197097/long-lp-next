@@ -76,7 +76,7 @@ export default function DiagnosticSession() {
           <img
             src="/valuesheet.PNG"
             alt="valuesheet"
-            style={{ width: "150px", height: "auto", display: "block" }}
+            style={{ width: "225px", height: "auto", display: "block" }}
           />
         </div>
         </Reveal>

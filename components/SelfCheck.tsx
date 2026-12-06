@@ -52,6 +52,10 @@ export default function SelfCheck() {
         </p>
       </Reveal>
 
+      <p className="font-noto text-gold text-sm text-center mb-6">
+        ※ 5つの軸すべてに回答すると診断結果が表示されます
+      </p>
+
       <div className="space-y-0">
         {axes.map((ax, i) => {
           if (i >= visibleCount) return null;
