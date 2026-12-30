@@ -126,7 +126,7 @@ export default function SelfCheck() {
             <div className="text-center">
               <a href={LINE_URL} target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 bg-gold hover:bg-gold/90 text-bg font-noto text-sm tracking-widest px-10 py-4 transition-colors duration-300">
-                男の在り方再構築診断セッションに無料で申し込む →
+                体験入学（無料・個別コーチング）を予約する →
               </a>
             </div>
           </Reveal>

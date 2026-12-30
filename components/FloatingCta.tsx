@@ -37,7 +37,7 @@ export default function FloatingCTA() {
           rel="noopener noreferrer"
           className="pulse-gold block w-full bg-gold hover:bg-gold/90 text-bg font-noto text-sm tracking-widest text-center py-3.5 transition-colors duration-300"
         >
-          無料個別セッションを予約する →
+          体験入学（無料・個別コーチング）を予約する →
         </a>
       </div>
     </div>

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 
+const LINE_URL = "https://utage-system.com/p/eX5DUD1rEaJW";
+
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex flex-col justify-end overflow-hidden">
@@ -29,8 +31,8 @@ export default function Hero() {
       <div className="relative z-10 container-lp pb-20 md:pb-28">
         <div className="max-w-2xl">
           <Reveal variant="fade">
-            <p className="font-noto text-xl md:text-3xl font-medium text-offwhite tracking-tight mb-4 whitespace-nowrap">
-              男の在り方再構築プロジェクト
+            <p className="font-noto text-base md:text-xl font-medium text-offwhite tracking-tight mb-2 whitespace-nowrap">
+              男の在り方再構築プロジェクト｜モテおじマスターカレッジ
             </p>
           </Reveal>
 
@@ -41,12 +43,18 @@ export default function Hero() {
             </h1>
           </Reveal>
 
-          <div className="flex items-center gap-4 mb-8">
+          <div className="flex items-center gap-4 mb-4">
             <div className="h-px w-12 bg-gold/50" />
             <p className="font-cormorant italic text-muted text-lg tracking-wide">
               From chasing to being chosen.
             </p>
           </div>
+
+          <Reveal variant="fade" delay={0.25}>
+            <p className="font-noto text-offwhite/50 text-sm leading-relaxed tracking-widest mb-8 max-w-lg">
+              理想のモテおじを描き、実践者から学ぶ。個別コーチングで伴走する、大人の恋愛カレッジ
+            </p>
+          </Reveal>
 
           <Reveal variant="fade" delay={0.3}>
             <p className="font-noto text-offwhite/60 text-base leading-loose tracking-wider mb-12 max-w-lg">
@@ -57,13 +65,14 @@ export default function Hero() {
           <Reveal variant="zoomIn" delay={0.5}>
             <div className="flex flex-col sm:flex-row items-start gap-4">
               <a
-                href="#problem"
+                href={LINE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-4 group"
               >
                 <span className="font-noto text-bg text-sm tracking-widest bg-gold px-10 py-4 group-hover:bg-gold/90 transition-colors duration-300">
-                  その理由を知る
+                  体験入学（無料・個別コーチング）を予約する →
                 </span>
-                <span className="text-gold group-hover:translate-x-1 transition-transform duration-300 font-cormorant italic text-xl">→</span>
               </a>
 
               <a

@@ -10,6 +10,7 @@ import FiveElements from "@/components/FiveElements";
 import FutureVision from "@/components/FutureVision";
 import Philosophy from "@/components/Philosophy";
 import SelfCheck from "@/components/SelfCheck";
+import CollegeMethod from "@/components/CollegeMethod";
 import DiagnosticSession from "@/components/DiagnosticSession";
 import Offer from "@/components/Offer";
 import FinalCta from "@/components/FinalCta";
@@ -76,6 +77,11 @@ export default function Home() {
 
       {/* ⑩ SELF CHECK */}
       <SelfCheck />
+
+      <SectionDivider />
+
+      {/* College Method */}
+      <CollegeMethod />
 
       <SectionDivider />
 

@@ -10,6 +10,7 @@ const stages = [
     ja: "実践スキルの習得",
     body: "マッチングアプリ攻略・ストリートナンパ・会話術・\nノンバーバル・女性の扱い方を完全習得する段階。\nテクニックを体系的に身につける起点。",
     arrow: "まず実践スキルを完全習得する",
+    firstStep: "マッチングアプリのプロフィール写真を1枚だけ撮り直してみる",
     todos: [
       "マッチングアプリのプロフィール・攻略法を最適化する",
       "ストリートナンパの基礎と実践を習得する",
@@ -24,6 +25,7 @@ const stages = [
     ja: "5つの在り方の確立",
     body: "実践スキルの上に在り方を重ねる段階。\nマインド・女性心理・会話の深さ・ノンバーバル・\n人生のバランスを整え、追われる男の土台を作る。",
     arrow: "在り方の5軸を整える",
+    firstStep: "今日から1日、自分から連絡を送るのをやめて女性の反応を観察してみる",
     todos: [
       "強めるべきマインド（CORE）を確立する",
       "女性心理の在り方を深く理解する",
@@ -38,6 +40,7 @@ const stages = [
     ja: "男の在り方のバランスの完成",
     body: "テクニックと在り方が統合された状態。\n追われる男として、美女・ハイスペック女子との\n長期的な関係を自然に構築できる。",
     arrow: null,
+    firstStep: "週に1度、5軸の在り方を自己採点し、最も低い軸だけ深化させる時間を設ける",
     todos: [
       "5軸の在り方を定期的に点検・深化させる",
       "美女・ハイスペック女子との関係を自然に継続する",
@@ -98,6 +101,11 @@ export default function StageMap() {
                 <p className="font-noto text-sm leading-relaxed tracking-wider whitespace-pre-line text-offwhite/55">
                   {stage.body}
                 </p>
+
+                <div className="flex items-center gap-2 mt-4">
+                  <span className="font-noto text-gold/50 text-xs tracking-widest shrink-0">最初の一歩：</span>
+                  <p className="font-noto text-offwhite/45 text-xs tracking-wider">{stage.firstStep}</p>
+                </div>
 
                 {stage.arrow && (
                   <div className="flex items-center gap-3 mt-5 pt-5 border-t border-gold/10">
