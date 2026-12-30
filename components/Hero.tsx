@@ -65,9 +65,7 @@ export default function Hero() {
           <Reveal variant="zoomIn" delay={0.5}>
             <div className="flex flex-col sm:flex-row items-start gap-4">
               <a
-                href={LINE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#problem"
                 className="inline-flex items-center gap-4 group"
               >
                 <span className="font-noto text-bg text-sm tracking-widest bg-gold px-10 py-4 group-hover:bg-gold/90 transition-colors duration-300">
