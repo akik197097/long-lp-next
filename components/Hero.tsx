@@ -1,8 +1,6 @@
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 
-const LINE_URL = "https://utage-system.com/p/eX5DUD1rEaJW";
-
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex flex-col justify-end overflow-hidden">
@@ -69,8 +67,9 @@ export default function Hero() {
                 className="inline-flex items-center gap-4 group"
               >
                 <span className="font-noto text-bg text-sm tracking-widest bg-gold px-10 py-4 group-hover:bg-gold/90 transition-colors duration-300">
-                  体験入学（無料・個別コーチング）を予約する →
+                  その理由を知る
                 </span>
+                <span className="text-gold group-hover:translate-x-1 transition-transform duration-300 font-cormorant italic text-xl">→</span>
               </a>
 
               <a
